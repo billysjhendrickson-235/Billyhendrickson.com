@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cinematic Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="cinema" aria-label="Cinematic portfolio">
+      <video
+        id="sceneVideo"
+        class="scene-video"
+        muted
+        playsinline
+        preload="auto"
+        crossorigin="anonymous"
+      ></video>
+
+      <canvas id="frameCanvas" class="frame-canvas" aria-hidden="true"></canvas>
+      <img id="freezeFrame" class="freeze-frame" alt="">
+
+      <section id="hoverLayer" class="hover-layer" aria-label="Portfolio highlights"></section>
+
+      <div id="edgeTrigger" class="edge-trigger" aria-label="Play next scene"></div>
+
+      <div id="blackout" class="blackout" aria-hidden="true"></div>
+      <div class="title-lockup" aria-hidden="true">
+        <p>Selected worlds</p>
+        <h1>Cinematic Portfolio</h1>
+      </div>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
