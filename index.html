@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinematic Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="stage" aria-label="Fullscreen cinematic portfolio">
+    <video
+      id="scene-video"
+      class="scene-video"
+      autoplay
+      muted
+      playsinline
+      aria-label="Cinematic portfolio scene"
+    ></video>
+
+    <img id="freeze-frame" class="freeze-frame" alt="">
+    <canvas id="freeze-canvas" class="freeze-canvas" aria-hidden="true"></canvas>
+
+    <section id="hotspots" class="hotspots" aria-label="Interactive portfolio details"></section>
+
+    <div id="right-edge" class="right-edge" aria-hidden="true"></div>
+    <div id="blackout" class="blackout" aria-hidden="true"></div>
+
+    <p id="scene-status" class="scene-status" aria-live="polite"></p>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

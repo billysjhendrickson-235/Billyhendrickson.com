@@ -1,0 +1,208 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #000;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+}
+
+.scene-video,
+.freeze-frame,
+.freeze-canvas,
+.blackout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-video {
+  z-index: 1;
+  display: block;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 700ms ease;
+}
+
+.scene-video.is-hidden {
+  opacity: 0;
+}
+
+.freeze-frame,
+.freeze-canvas {
+  z-index: 2;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease;
+}
+
+.freeze-frame.is-visible,
+.freeze-canvas.is-visible {
+  opacity: 1;
+}
+
+.hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+.hotspots.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hotspot {
+  position: absolute;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+
+.hotspot-card {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1rem);
+  width: min(22rem, 78vw);
+  padding: 1.15rem 1.2rem;
+  color: rgba(255, 255, 255, 0.92);
+  text-align: left;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)),
+    rgba(8, 10, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 1.1rem;
+  box-shadow: 0 1.4rem 5rem rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(18px) saturate(140%);
+  transform: translate(-50%, 0.75rem);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+.hotspot:hover .hotspot-card,
+.hotspot:focus-visible .hotspot-card {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hotspot:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.72);
+  outline-offset: 0.25rem;
+}
+
+.hotspot-card h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1rem, 1.7vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hotspot-card p {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.55;
+}
+
+.right-edge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 6;
+  width: 10%;
+  height: 100%;
+  background: transparent;
+}
+
+.right-edge::after {
+  content: "Next";
+  position: absolute;
+  top: 50%;
+  right: 1.4rem;
+  color: rgba(255, 255, 255, 0);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transform: translateY(-50%) rotate(90deg);
+  transition: color 250ms ease;
+}
+
+.hotspots.is-active ~ .right-edge::after {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.blackout {
+  z-index: 8;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+
+.blackout.is-visible {
+  opacity: 1;
+}
+
+.scene-status {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.25rem;
+  z-index: 5;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.scene-status.is-visible {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .hotspot-card {
+    width: min(18rem, 82vw);
+    padding: 1rem;
+  }
+
+  .right-edge::after {
+    right: 0.8rem;
+  }
+}
