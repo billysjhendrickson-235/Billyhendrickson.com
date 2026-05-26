@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billy Hendrickson — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrapper">
+    <div id="intro-screen" aria-label="Introduction">
+      <div class="intro-stage">
+        <p class="intro-quote">Design is the visual language of storytelling
+.... colour, texture &amp; pattern the words.
+
+A compelling story is told with simplicity and as few words as possible.
+
+Clarity is impactful</p>
+        <div class="intro-name-block">
+          <p class="intro-name">BILLY HENDRICKSON</p>
+          <p class="intro-enter">CLICK TO ENTER</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cinema-stage">
+      <div class="media-slot" id="media-slot">
+        <video id="video" playsinline preload="auto"></video>
+        <img id="menu-image" alt="">
+        <div id="zones"></div>
+      </div>
+    </div>
+
+    <div id="start-screen" class="is-hidden">
+      <button id="start-trigger" type="button">BILLY HENDRICKSON</button>
+    </div>
+
+    <button id="back-trigger" type="button" aria-label="Go back">
+      <span class="back-trigger-arrow" aria-hidden="true"></span>
+    </button>
+    <button id="edge-trigger" type="button" aria-label="Next scene">
+      <span class="edge-trigger-arrow" aria-hidden="true"></span>
+    </button>
+    <button id="skip-video-trigger" type="button" aria-label="Skip video">
+      <span class="edge-trigger-arrow" aria-hidden="true"></span>
+    </button>
+    <button id="skip-video-double-trigger" type="button" aria-label="Skip video">
+      <span class="edge-trigger-arrow edge-trigger-arrow--double" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <div id="blackout" aria-hidden="true"></div>
+
+    <div id="popup-overlay" class="popup-overlay" hidden>
+      <div class="popup-backdrop"></div>
+      <div class="popup-panel">
+        <button class="popup-close" type="button" aria-label="Close popup">&times;</button>
+        <div class="popup-top">
+          <div class="triptych-viewport">
+            <div class="triptych-strip" id="triptych-strip"></div>
+          </div>
+        </div>
+        <div class="popup-bottom">
+          <div class="info-column">
+            <span class="info-label">Date</span>
+            <p class="info-value" id="popup-date"></p>
+          </div>
+          <div class="info-column">
+            <span class="info-label">Services</span>
+            <p class="info-value" id="popup-services"></p>
+          </div>
+          <div class="info-column">
+            <span class="info-label">Description</span>
+            <p class="info-value" id="popup-description"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="video-overlay" class="video-overlay" hidden>
+      <div class="video-overlay-backdrop"></div>
+      <div class="video-overlay-panel">
+        <button class="video-overlay-close" type="button" aria-label="Close video">&times;</button>
+        <video id="sizzle-video" controls playsinline preload="auto"></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
