@@ -676,13 +676,31 @@ function injectZones(sceneIndex) {
   });
 }
 
+function injectZonesAfterMenuImageRender(sceneIndex) {
+  return new Promise((resolve) => {
+    const injectAfterPaint = () => {
+      requestAnimationFrame(() => {
+        injectZones(sceneIndex);
+        resolve();
+      });
+    };
+
+    if (menuImageEl.complete && menuImageEl.naturalWidth > 0) {
+      injectAfterPaint();
+      return;
+    }
+
+    menuImageEl.addEventListener('load', injectAfterPaint, { once: true });
+  });
+}
+
 async function showMenuForScene(index) {
   transitioning = true;
   setAdvanceTriggerActive(false);
   setBackTriggerActive(false);
 
   await transitionVideoToMenu(scenes[index].imageSrc);
-  injectZones(index);
+  await injectZonesAfterMenuImageRender(index);
 
   transitioning = false;
   setAdvanceTriggerActive(true);
@@ -724,7 +742,7 @@ async function goBackFromMenu() {
 
   currentScene -= 1;
   await transitionMenuToMenu(scenes[currentScene].imageSrc);
-  injectZones(currentScene);
+  await injectZonesAfterMenuImageRender(currentScene);
   transitioning = false;
   setAdvanceTriggerActive(true);
   updateBackButtonVisibility();
